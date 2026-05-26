@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>流量雷达</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">📡</span>
+        <h1>流量雷达</h1>
+      </div>
+      <div class="header-right">
+        <span id="userBadge" class="badge badge-free">FREE</span>
+        <span id="dailyCount" class="daily-count">3/3</span>
+      </div>
+    </header>
+
+    <!-- 平台行情条 -->
+    <div class="platform-bar">
+      <div class="platform-info">
+        <span id="platformDot" class="platform-dot offline"></span>
+        <span id="platformName" class="platform-name">等待连接...</span>
+        <span id="pageTypeTag" class="page-type-tag" style="display:none;"></span>
+      </div>
+      <span id="updateTime" class="section-timestamp"></span>
+    </div>
+
+    <!-- 无数据提示 -->
+    <div id="noDataHint" class="section">
+      <p class="hint-text">打开小红书 / B站 / 抖音 / 微博 的内容页面</p>
+      <p class="hint-text" style="font-size:11px;margin-top:4px;">系统将自动识别并抓取数据</p>
+    </div>
+
+    <!-- 基础数据面板 -->
+    <section id="dataSection" class="section" style="display:none;">
+      <div class="section-header">
+        <span class="section-label">关键指标</span>
+        <span id="dataTimestamp" class="section-timestamp">--</span>
+      </div>
+      <div id="dataGrid" class="data-grid"></div>
+      <div id="engagementRow" class="engagement-row" style="display:none;margin-top:12px;">
+        <div class="engagement-main">
+          <div id="engagementNumber" class="engagement-number mid">--</div>
+        </div>
+        <div class="engagement-meta">
+          <div class="engagement-formula">互动率 = (赞+评+藏) / 播放量</div>
+          <div class="engagement-bar">
+            <div id="engagementBarFill" class="engagement-bar-fill mid" style="width:0%;"></div>
+          </div>
+          <div class="engagement-benchmark">行业基准 <span id="benchmarkValue">3-5%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI分析区 -->
+    <section id="aiSection" class="section" style="display:none;">
+      <div class="section-header">
+        <span class="section-label">AI 分析</span>
+        <span id="aiBadge" class="section-timestamp"></span>
+      </div>
+      <div class="ai-content">
+        <button id="analyzeBtn" class="btn btn-primary btn-full">运行 AI 分析</button>
+        <div id="aiLoading" class="ai-loading" style="display:none;">
+          <div class="spinner"></div>
+          <span>分析中...</span>
+        </div>
+        <div id="aiResult" class="ai-result-block" style="display:none;"></div>
+      </div>
+      <div id="aiPaywall" class="paywall-card" style="display:none;">
+        <p>今日免费次数已用完</p>
+        <div class="paywall-actions">
+          <button class="btn btn-upgrade btn-sm" onclick="showPayment('single')">¥1.99 单次</button>
+          <button class="btn btn-upgrade btn-sm" onclick="showPayment('monthly')">¥39.9 包月</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 竞品推荐 -->
+    <section id="competitorSection" class="section" style="display:none;">
+      <div class="section-header">
+        <span class="section-label">同类账号</span>
+      </div>
+      <div id="competitorList"></div>
+      <div id="competitorPaywall" class="paywall-card" style="display:none;">
+        <p>付费版查看完整 10 个竞品</p>
+        <button class="btn btn-upgrade btn-sm" onclick="showPayment('monthly')">立即升级</button>
+      </div>
+    </section>
+
+    <!-- 健康评分 -->
+    <section id="healthSection" class="section" style="display:none;">
+      <div class="section-header">
+        <span class="section-label">账号健康评分</span>
+      </div>
+      <div class="health-main">
+        <div id="healthCircle" class="health-circle" style="--score-pct:0%;">
+          <span id="healthNumber" class="health-number">--</span>
+        </div>
+        <div class="health-details">
+          <div id="healthLabel" class="health-label-text warn">等待分析</div>
+          <div class="health-subtitle">基于互动率 / 粉丝活跃度 / 内容质量</div>
+          <div id="healthTips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 支付弹窗 -->
+    <div id="paymentModal" class="modal-overlay" style="display:none;">
+      <div class="modal-box">
+        <button class="close-btn" onclick="closePayment()">&times;</button>
+        <h2 id="paymentTitle">解锁付费功能</h2>
+        <p class="modal-subtitle">微信 / 支付宝扫码支付</p>
+        <div class="qr-wrapper">
+          <span id="qrContent" class="qr-placeholder">加载支付二维码...</span>
+        </div>
+        <p id="modalPrice" class="modal-price">¥1.99</p>
+        <p class="modal-hint">支付成功后自动激活</p>
+        <button class="btn btn-full" onclick="checkPayment()">已完成支付</button>
+      </div>
+    </div>
+
+    <!-- 底部刷新 -->
+    <div class="footer-bar">
+      <button id="refreshBtn" class="btn">🔄 刷新数据</button>
+    </div>
+  </div>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "流量雷达",
+  "version": "1.0.0",
+  "description": "自媒体数据分析助手 - 支持小红书/B站/抖音/微博",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.xiaohongshu.com/*",
+    "https://*.bilibili.com/*",
+    "https://*.douyin.com/*",
+    "https://*.weibo.com/*",
+    "https://liuliang-radar.vercel.app/*"
+  ],
+  "side_panel": {
+    "default_path": "sidebar/sidebar.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.xiaohongshu.com/*"],
+      "js": ["content/xiaohongshu.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.bilibili.com/*"],
+      "js": ["content/bilibili.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.douyin.com/*"],
+      "js": ["content/douyin.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.weibo.com/*"],
+      "js": ["content/weibo.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "流量雷达",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}

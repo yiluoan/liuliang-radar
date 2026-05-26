@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "app/api/**/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "env": {
+    "ANTHROPIC_API_KEY": "@anthropic-api-key",
+    "SUPABASE_URL": "@supabase-url",
+    "SUPABASE_ANON_KEY": "@supabase-anon-key",
+    "XUNHU_APPID": "@xunhu-appid",
+    "XUNHU_APPSECRET": "@xunhu-appsecret"
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>生成流量雷达图标</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:40px;background:#000;color:#fff;">
+  <h1>流量雷达 - 图标生成器</h1>
+  <p>点击下方按钮下载PNG图标，放入 extension/assets/icons/ 目录</p>
+  <div id="icons"></div>
+  <script>
+    function drawIcon(size) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const ctx = c.getContext('2d');
+      const cx = size / 2, cy = size / 2;
+      const lw = size * 0.06;
+
+      // 背景
+      ctx.fillStyle = '#000';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size/5);
+      ctx.fill();
+
+      // 外圈
+      ctx.strokeStyle = '#00d4aa';
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.arc(cx, cy, size*0.38, 0, Math.PI*2);
+      ctx.stroke();
+
+      // 内圈
+      ctx.strokeStyle = 'rgba(0,212,170,0.6)';
+      ctx.lineWidth = lw * 0.7;
+      ctx.beginPath();
+      ctx.arc(cx, cy, size*0.22, 0, Math.PI*2);
+      ctx.stroke();
+
+      // 中心点
+      ctx.fillStyle = '#00d4aa';
+      ctx.beginPath();
+      ctx.arc(cx, cy, size*0.08, 0, Math.PI*2);
+      ctx.fill();
+
+      // 十字线
+      ctx.strokeStyle = 'rgba(0,212,170,0.3)';
+      ctx.lineWidth = size*0.02;
+      ctx.beginPath(); ctx.moveTo(cx, size*0.12); ctx.lineTo(cx, size*0.88); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(size*0.12, cy); ctx.lineTo(size*0.88, cy); ctx.stroke();
+
+      return c;
+    }
+
+    [16, 48, 128].forEach(s => {
+      const canvas = drawIcon(s);
+      const div = document.createElement('div');
+      div.style.margin = '20px';
+      div.innerHTML = `<canvas width="${s}" height="${s}" style="border:1px solid #333;margin-right:10px;"></canvas>`;
+      div.querySelector('canvas').getContext('2d').drawImage(canvas, 0, 0);
+      const btn = document.createElement('button');
+      btn.textContent = `下载 icon${s}.png`;
+      btn.style.cssText = 'padding:8px 16px;background:#fff;color:#000;border:none;border-radius:4px;cursor:pointer;font-weight:600;';
+      btn.onclick = () => {
+        const a = document.createElement('a');
+        a.download = `icon${s}.png`;
+        a.href = canvas.toDataURL();
+        a.click();
+      };
+      div.appendChild(btn);
+      document.getElementById('icons').appendChild(div);
+    });
+  </script>
+  <p style="color:#555;margin-top:40px;">下载后放入 extension/assets/icons/ 文件夹即可</p>
+</body>
+</html>
